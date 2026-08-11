@@ -1,7 +1,7 @@
 ---
 import HeaderLink from './HeaderLink.astro';
 import PygameCeLogo from '@/assets/pygame_ce_logo.svg';
-import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
+import { ThemeToggler } from './ui/theme-toggler';
 
 import '@fontsource/geist';
 import '@fontsource/dynapuff';
@@ -29,7 +29,7 @@ import '../styles/global.css';
       >
     </div>
     <div class="flex justify-center p-6">
-      <AnimatedThemeToggler client:load />
+      <ThemeToggler client:load />
     </div>
   </nav>
 </header>
