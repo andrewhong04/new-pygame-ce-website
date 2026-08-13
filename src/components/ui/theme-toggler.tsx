@@ -1,76 +1,67 @@
-"use client"
+'use client';
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { Moon, Sun } from "lucide-react"
-import { flushSync } from "react-dom"
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+import { flushSync } from 'react-dom';
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils';
 
-interface ThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
-    theme?: "light" | "dark"
-    /** Called on toggle. Pair with `theme` for controlled usage. */
-    onThemeChange?: (theme: "light" | "dark") => void
+interface ThemeTogglerProps extends React.ComponentPropsWithoutRef<'button'> {
+  theme?: 'light' | 'dark';
+  /** Called on toggle. Pair with `theme` for controlled usage. */
+  onThemeChange?: (theme: 'light' | 'dark') => void;
 }
 
-export const ThemeToggler = ({
-    className, theme, onThemeChange, ...props
-}: ThemeTogglerProps) => {
-    const isControlled = theme !== undefined
-    const [internalIsDark, setInternalIsDark] = useState(false)
-    const isDark = isControlled ? theme === "dark" : internalIsDark
-    const buttonRef = useRef<HTMLButtonElement>(null)
+export const ThemeToggler = ({ className, theme, onThemeChange, ...props }: ThemeTogglerProps) => {
+  const isControlled = theme !== undefined;
+  const [internalIsDark, setInternalIsDark] = useState(false);
+  const isDark = isControlled ? theme === 'dark' : internalIsDark;
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-    useEffect(() => {
-        // console.log("start");
-        if (isControlled) return
+  useEffect(() => {
+    // console.log("start");
+    if (isControlled) return;
 
-        const updateTheme = () => {
-            setInternalIsDark(document.documentElement.classList.contains("dark"))
-        }
+    const updateTheme = () => {
+      setInternalIsDark(document.documentElement.classList.contains('dark'));
+    };
 
-        updateTheme()
+    updateTheme();
 
-        const observer = new MutationObserver(updateTheme)
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class"],
-        })
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
 
-        return () => observer.disconnect()
-    }, [isControlled])
+    return () => observer.disconnect();
+  }, [isControlled]);
 
-    const toggleTheme = useCallback(() => {
-        // console.log("toggled theme!");
-        const button = buttonRef.current;
-        if (!button) return
+  const toggleTheme = useCallback(() => {
+    // console.log("toggled theme!");
+    const button = buttonRef.current;
+    if (!button) return;
 
-        const applyTheme = () => {
-            const newTheme = !isDark
-            // Always toggle the class synchronously so the View Transitions API
-            // snapshots the new theme inside the startViewTransition callback.
-            document.documentElement.classList.toggle("dark")
-            if (isControlled) {
-                onThemeChange?.(newTheme ? "dark" : "light")
-            } else {
-                setInternalIsDark(newTheme)
-                localStorage.setItem("theme", newTheme ? "dark" : "light")
-            }
-        }
+    const applyTheme = () => {
+      const newTheme = !isDark;
+      // Always toggle the class synchronously so the View Transitions API
+      // snapshots the new theme inside the startViewTransition callback.
+      document.documentElement.classList.toggle('dark');
+      if (isControlled) {
+        onThemeChange?.(newTheme ? 'dark' : 'light');
+      } else {
+        setInternalIsDark(newTheme);
+        localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+      }
+    };
 
-        applyTheme()
+    applyTheme();
+  }, [isDark, isControlled, onThemeChange]);
 
-    }, [isDark, isControlled, onThemeChange])
-
-    return (
-        <button
-            type="button"
-            ref={buttonRef}
-            onClick={toggleTheme}
-            className={cn(className, "cursor-pointer")}
-            {...props}
-        >
-            {isDark ? <Sun /> : <Moon />}
-            <span className="sr-only">Toggle theme</span>
-        </button>
-    )
-}
+  return (
+    <button type="button" ref={buttonRef} onClick={toggleTheme} className={cn(className, 'cursor-pointer')} {...props}>
+      {isDark ? <Sun /> : <Moon />}
+      <span className="sr-only">Toggle theme</span>
+    </button>
+  );
+};
