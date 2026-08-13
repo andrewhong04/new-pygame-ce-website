@@ -7,7 +7,6 @@ import Header from '../components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { Image } from 'astro:assets';
 
-
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import '../styles/global.css';
 import FormattedDate from '@/components/FormattedDate.astro';
@@ -20,14 +19,11 @@ const { title, description } = Astro.props;
 <html lang="en">
   <head>
     <BaseHead title={title ? title : SITE_TITLE} description={description ? description : SITE_DESCRIPTION} />
-    <script>
+    <script is:inline>
       const theme = localStorage.getItem('theme');
-  
-      // theme is saved to localstorage, but it also needs to be applied to the html
-      if (theme === 'dark') {
+
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
       }
     </script>
   </head>
